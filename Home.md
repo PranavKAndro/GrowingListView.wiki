@@ -29,8 +29,7 @@ The growing list view is built to resolve this issue. Include the view provided 
 
 In the layout xml include the growing list view as follows,
 
-
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"`
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -38,26 +37,27 @@ In the layout xml include the growing list view as follows,
     android:paddingLeft="@dimen/activity_horizontal_margin"
     android:paddingRight="@dimen/activity_horizontal_margin"
     android:paddingTop="@dimen/activity_vertical_margin"
-   tools:context="pranav.com.growinglistimpl.MainActivity">
+    tools:context="pranav.com.growinglistimpl.MainActivity">
 
     <pranav.com.growinglistview.ui.GrowingListView
-       android:layout_width="match_parent"
-       android:layout_height="wrap_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:id="@+id/growingsample">
 
     </pranav.com.growinglistview.ui.GrowingListView>
-</RelativeLayout>
+    </RelativeLayout>
+
 
 Then create Adapter class extending the GrowingListAdapter,
 
-public class adapter extends GrowingListAdapter {
+    public class adapter extends GrowingListAdapter {
 
-ArrayList<String> strings ;
+    ArrayList<String> strings ;
     public adapter(Context context,ArrayList<String> items) {
         super(context);
         strings=items;
     }
-
+    
     @Override
     public int getItemCount() {
         return strings.size();
@@ -78,7 +78,7 @@ ArrayList<String> strings ;
 
     }
 
-// create a view holder class 
+    // create a view holder class 
     class viewHolder extends GrowingListViewHolder
     {
         TextView sanple;
@@ -87,55 +87,55 @@ ArrayList<String> strings ;
             sanple = (TextView) itemView.findViewById(R.id.textView);
         }
     }
-}
+    }
 
 
 In the mainActivity set the adapter to the growing list view as follows,
 
- public class MainActivity extends AppCompatActivity
-{
-    @Override
-    protected void onCreate(Bundle savedInstanceState) 
+    public class MainActivity extends AppCompatActivity
     {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-        GrowingListView growingListView = (GrowingListView) findViewById(R.id.growingsample);
-        ArrayList<String> strings = new ArrayList<>();
-        strings.add("i am 0");
-        strings.add("i am 1");
-        strings.add("i am 2");
-        strings.add("i am 3");
-        strings.add("i am 4");
-        strings.add("i am 5");
-        strings.add("i am 6");
-        adapter adapterq = new adapter(this,strings);
-        growingListView.setAdapter(adapterq);
-        strings.add("i am 7");
-        adapterq.notifyDataSetChanged();
-        strings.add(0,"I am changed at postion 0");
-        adapterq.notifyDataItemChanged(0);
-        growingListView.setOnItemClickListener(this);
+        @Override
+        protected void onCreate(Bundle savedInstanceState) 
+        {
+            super.onCreate(savedInstanceState);
+            setContentView(R.layout.activity_main);
+            GrowingListView growingListView = (GrowingListView) findViewById(R.id.growingsample);
+            ArrayList<String> strings = new ArrayList<>();
+            strings.add("i am 0");
+            strings.add("i am 1");
+            strings.add("i am 2");
+            strings.add("i am 3");
+            strings.add("i am 4");
+            strings.add("i am 5");
+            strings.add("i am 6");
+            adapter adapterq = new adapter(this,strings);
+            growingListView.setAdapter(adapterq);
+            strings.add("i am 7");
+            adapterq.notifyDataSetChanged();
+            strings.add(0,"I am changed at postion 0");
+            adapterq.notifyDataItemChanged(0);
+            growingListView.setOnItemClickListener(this);
+        }
+
+        @Override
+        public void onClick(View view, int i) 
+        {
+            Toast.makeText(MainActivity.this, "Hello i am clicked"+i, Toast.LENGTH_SHORT).show();
+        }
     }
 
-    @Override
-    public void onClick(View view, int i) 
-    {
-        Toast.makeText(MainActivity.this, "Hello i am clicked"+i, Toast.LENGTH_SHORT).show();
-    }
-}
-
-NotifyDataSetChanged() -- call this function once if you change the data in the list to reflect to the UI.
-notifyDataItemChanged(int position) -- call this function to change the item at the particular position.
+    NotifyDataSetChanged() -- call this function once if you change the data in the list to reflect to the UI.
+    notifyDataItemChanged(int position) -- call this function to change the item at the particular position.
 
 To use the item click listener.
 Follow the below procedure,
 
-growingListView.setOnClickListener(new OnGrowingListItemClickListener()
-{
-   @Override
-   public void onClick(View view, int i) {
-      Toast.makeText(MainActivity.this, "Hello i am clicked"+i, Toast.LENGTH_SHORT).show();
-   }
-});
+    growingListView.setOnClickListener(new OnGrowingListItemClickListener()
+    {
+       @Override
+       public void onClick(View view, int i) {
+           Toast.makeText(MainActivity.this, "Hello i am clicked"+i, Toast.LENGTH_SHORT).show();
+       }
+     });
 
 Enjoy using the GrowinListView !!! :+1: 
